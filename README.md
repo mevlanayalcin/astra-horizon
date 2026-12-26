@@ -113,7 +113,9 @@ This is a non-rotating black hole, not a Kerr or radiative-transfer solver. The 
 ## Prompt, transcript and deployment
 
 - Prompt: [PROMPT.md](PROMPT.md) · continuation brief: [BRIEF.md](BRIEF.md)
-- Readable transcript (very long tool arguments abbreviated, pointers to raw JSON): [TRANSCRIPT.md](TRANSCRIPT.md). A complete untruncated readable transcript (PROMPT.md + BRIEF.md + both sessions) is prepared for the Astra Games submission and added to this repo with the X post URL immediately after posting.
+- Complete readable submission transcript: [SUBMISSION_TRANSCRIPT.md](SUBMISSION_TRANSCRIPT.md) — PROMPT.md + BRIEF.md + full untruncated two-session transcript (145944 bytes, sha256 079ef60d…94fb39)
+- Readable transcript (very long tool arguments abbreviated, pointers to raw JSON): [TRANSCRIPT.md](TRANSCRIPT.md)
+- X post: https://x.com/birmorvanpir/status/2136852069889790263 (trailer + two replies from @birmorvanpir)
 - Raw ATIF transcripts: [transcript.json](transcript.json) (session 1, renderer proof), [transcript-astra-2.json](transcript-astra-2.json) (session 2, complete build), [transcript-full.json](transcript-full.json) (both sessions). Agent system prompts are omitted (private configuration) and local machine paths are normalized; all user prompts, agent messages and tool calls are preserved.
 - Live: https://mevlanayalcin.github.io/astra-horizon/ (GitHub Pages, `main` branch)
 - Source: https://github.com/mevlanayalcin/astra-horizon
