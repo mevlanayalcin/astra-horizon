@@ -116,6 +116,7 @@ This is a non-rotating black hole, not a Kerr or radiative-transfer solver. The 
 - Complete readable submission transcript: [SUBMISSION_TRANSCRIPT.md](SUBMISSION_TRANSCRIPT.md) — PROMPT.md + BRIEF.md + full untruncated two-session transcript (145944 bytes, sha256 079ef60d…94fb39)
 - Readable transcript (very long tool arguments abbreviated, pointers to raw JSON): [TRANSCRIPT.md](TRANSCRIPT.md)
 - X post: https://x.com/birmorvanpir/status/2136852069889790263 (trailer + two replies from @birmorvanpir)
+- Astra Games listing (id 2642, listed 26 Dec 2026): https://astra-games.ycombinator.com/g/event-horizon-12-lights-of-astra-21e
 - Raw ATIF transcripts: [transcript.json](transcript.json) (session 1, renderer proof), [transcript-astra-2.json](transcript-astra-2.json) (session 2, complete build), [transcript-full.json](transcript-full.json) (both sessions). Agent system prompts are omitted (private configuration) and local machine paths are normalized; all user prompts, agent messages and tool calls are preserved.
 - Live: https://mevlanayalcin.github.io/astra-horizon/ (GitHub Pages, `main` branch)
 - Source: https://github.com/mevlanayalcin/astra-horizon
