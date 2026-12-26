@@ -113,11 +113,12 @@ This is a non-rotating black hole, not a Kerr or radiative-transfer solver. The 
 ## Prompt, transcript and deployment
 
 - Prompt: [PROMPT.md](PROMPT.md) · continuation brief: [BRIEF.md](BRIEF.md)
-- Readable full transcript: [TRANSCRIPT.md](TRANSCRIPT.md)
+- Complete readable submission transcript: [SUBMISSION_TRANSCRIPT.md](SUBMISSION_TRANSCRIPT.md) — full prompt, continuation brief and untruncated two-session transcript (143 KB, sha256 a36a371e…f8304d)
+- Readable transcript (very long tool arguments abbreviated, pointers to raw JSON): [TRANSCRIPT.md](TRANSCRIPT.md)
 - Raw ATIF transcripts: [transcript.json](transcript.json) (session 1, renderer proof), [transcript-astra-2.json](transcript-astra-2.json) (session 2, complete build), [transcript-full.json](transcript-full.json) (both sessions). Agent system prompts are omitted (private configuration) and local machine paths are normalized; all user prompts, agent messages and tool calls are preserved.
 - Live: https://mevlanayalcin.github.io/astra-horizon/ (GitHub Pages, `main` branch)
 - Source: https://github.com/mevlanayalcin/astra-horizon
-- Trailer: [event-horizon-trailer.mp4](event-horizon-trailer.mp4) — 22.9 s, 1280x720, 30 fps, silent, captions burned in; opens on the black hole, shows lensing and Doppler A/B, 12-light flight (3.2x label), and the two clocks: 19 seconds for you, 42 seconds for the universe.
+- Trailer: [event-horizon-trailer.mp4](event-horizon-trailer.mp4) — 27.9 s, 1280x720, 30 fps, silent, captions burned in; opens on the black hole, shows lensing and Doppler A/B, the unbroken 12-light flight (42 s of simulated flight: 2.5 s + 5 s + 10.8 s at 3.2x, labelled 3.2x SPEED), and the two clocks: 19.22 s for you, 41.99 s for the universe.
 - Social preview: [og.png](og.png) · health: [health.json](health.json)
 - X post: see the submission link in the Astra Games listing (from @birmorvanpir)
 - License: [MIT](LICENSE)
