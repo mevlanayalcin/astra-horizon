@@ -1,6 +1,8 @@
 # EVENT HORIZON - 12 Lights of Astra
 
-*A real-time general-relativistic ray tracer and playable orbital flight in one HTML file.*
+*Fly through curved spacetime. Collect twelve lights. Race two clocks. All in one HTML file.*
+
+A real-time general-relativistic ray tracer and playable orbital flight in one HTML file.
 
 **Play: https://mevlanayalcin.github.io/astra-horizon/** · **Code: https://github.com/mevlanayalcin/astra-horizon** · **Trailer: https://mevlanayalcin.github.io/astra-horizon/event-horizon-trailer.mp4**
 
@@ -112,10 +114,10 @@ This is a non-rotating black hole, not a Kerr or radiative-transfer solver. The 
 
 - Prompt: [PROMPT.md](PROMPT.md) · continuation brief: [BRIEF.md](BRIEF.md)
 - Readable full transcript: [TRANSCRIPT.md](TRANSCRIPT.md)
-- Raw ATIF transcripts: [transcript.json](transcript.json) (session 1, renderer proof), [transcript-astra-2.json](transcript-astra-2.json) (session 2, complete build), [transcript-full.json](transcript-full.json) (both sessions)
+- Raw ATIF transcripts: [transcript.json](transcript.json) (session 1, renderer proof), [transcript-astra-2.json](transcript-astra-2.json) (session 2, complete build), [transcript-full.json](transcript-full.json) (both sessions). Agent system prompts are omitted (private configuration) and local machine paths are normalized; all user prompts, agent messages and tool calls are preserved.
 - Live: https://mevlanayalcin.github.io/astra-horizon/ (GitHub Pages, `main` branch)
 - Source: https://github.com/mevlanayalcin/astra-horizon
-- Trailer: [event-horizon-trailer.mp4](event-horizon-trailer.mp4)
+- Trailer: [event-horizon-trailer.mp4](event-horizon-trailer.mp4) — 22.9 s, 1280x720, 30 fps, silent, captions burned in; opens on the black hole, shows lensing and Doppler A/B, 12-light flight (3.2x label), and the two clocks: 19 seconds for you, 42 seconds for the universe.
 - Social preview: [og.png](og.png) · health: [health.json](health.json)
 - X post: see the submission link in the Astra Games listing (from @birmorvanpir)
 - License: [MIT](LICENSE)
