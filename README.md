@@ -121,5 +121,6 @@ This is a non-rotating black hole, not a Kerr or radiative-transfer solver. The 
 - Social preview: [og.png](og.png) · health: [health.json](health.json)
 - X post: see the submission link in the Astra Games listing (from @birmorvanpir)
 - License: [MIT](LICENSE)
+- Provenance: game code, shader, UI, audio, tests, README and build transcripts were produced by GPT-6.3 Astra High Thinking (two sessions). After that session the executor added the HTML meta/OG tags and inline favicon, changed the top-left wordmark to EVENT HORIZON (no shader or gameplay changes), and then produced the trailer recut, poster, transcript sanitization and deployment from the verified build.
 
 Built with GPT-6.3 Astra High Thinking. All rendering, illustrations and audio are procedural or inline; type comes from local serif and monospace families. Development references are not runtime inputs.
