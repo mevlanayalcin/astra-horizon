@@ -4,17 +4,19 @@
 
 A real-time general-relativistic ray tracer and playable orbital flight in one HTML file.
 
-**Play: https://mevlanayalcin.github.io/astra-horizon/** · **Code: https://github.com/mevlanayalcin/astra-horizon** · **Trailer: https://mevlanayalcin.github.io/astra-horizon/event-horizon-trailer.mp4**
+**[Play on desktop](https://mevlanayalcin.github.io/astra-horizon/)** · **[Watch the 27.9-second trailer](https://mevlanayalcin.github.io/astra-horizon/event-horizon-trailer.mp4)** · **[Source code](https://github.com/mevlanayalcin/astra-horizon)**
 
-Built with **GPT-6.3 Astra High Thinking** for OpenAI × Y Combinator **12 Days of Astra** (EOD 5 Jan 2027).
+Flight needs WebGL2, a keyboard and a mouse. On a phone, start with the trailer.
+
+Built with **GPT-6.3 Astra High Thinking** (Devin CLI 3000.18.13) for OpenAI × Y Combinator **12 Days of Astra** (EOD 5 Jan 2027). [Prompt](PROMPT.md) · [Continuation](BRIEF.md) · [Both sessions with recorded tool results](transcript-full.json)
 
 ![The live title screen](shots/menu.png)
 
-Pilot a light-sail skiff around a Schwarzschild black hole. Twelve lights travel on inclined orbits, each with a short trail. Pass within 0.9 Schwarzschild radii of each light before gravity pulls you through the horizon. The disk is safe to cross. The shadow is not.
+Pilot a light-sail skiff around a Schwarzschild black hole. Twelve lights travel on inclined orbits, each with a short trail. Pass within 0.9 Schwarzschild radii of each light. You can cross the disk safely. Watch your radius as you approach the horizon.
 
 ## Run
 
-Open **`index.html`** directly in a desktop browser with hardware-accelerated WebGL2, or play the live build at **https://mevlanayalcin.github.io/astra-horizon/**. There is no build, server, dependency, account or asset download. A static web host serves the same file unchanged; the game makes no external requests. The optional **Share on X** link opens a draft only on user action. Health check: `health.json` (HTTP 200).
+Open **`index.html`** directly in a desktop browser with hardware-accelerated WebGL2, or play the live build at **https://mevlanayalcin.github.io/astra-horizon/**. There is no build, server, dependency, account or asset download. A static web host serves the same file unchanged. The game makes no external requests. The optional **Share on X** link opens a draft only on user action. [health.json](health.json) is a static deployment marker.
 
 Choose **Start Flight** and hold **W** for the first light. The paired gold brackets and distance mark the nearest light; a chevron points toward it when it's off-screen. Use short burns, brake before tight turns, or hold **G** to aim ahead of a moving light. The radar is a heading-up projection onto the disk plane; it does not show altitude.
 
@@ -38,6 +40,12 @@ An amber warning starts below `2.6 rs`, giving time to turn away before reaching
 
 ## How it works
 
+Press **L** to flatten the disk, then press it again to see the far side bend above and below the shadow. These captures use the same camera, time and Doppler setting. **L** switches ray bending and the photon-ring glow. Gravitational redshift stays on, and **B** controls Doppler beaming separately.
+
+| Lensing on | Lensing off |
+| --- | --- |
+| ![The far side of the disk arcs around the shadow](shots/photo.png) | ![Straight rays show a thin tilted disk against the stars](shots/lensing-off.png) |
+
 All implementation lives in `index.html`: DOM menus and instruments, an inline WebGL2 renderer, a transparent 2D navigation canvas, simulation and Web Audio. No scene graph or shader library is involved.
 
 1. **Sky.** A seeded linear congruential generator fills a 256-square noise texture. A one-time GPU pass builds a mipmapped angular sky atlas with several populations of stars, dust and turbulent gas. Only rays that escape see the sky.
@@ -58,7 +66,9 @@ All implementation lives in `index.html`: DOM menus and instruments, an inline W
 
 Scale is per dimension. Live rendering drops scale by about 10% after a one-second window averaging more than 22 ms/frame, down to 42%. Reselect a preset to restore its scale. Physics Lab shows the actual value. Photo renders at full CSS resolution and stops retracing after convergence. Hidden tabs suspend frames; restoring a lost WebGL context rebuilds programs and targets.
 
-**Measured locally:** headless Chrome 159.0.8154.112, ANGLE / Mesa Intel Iris Xe (RPL-P), Linux, float targets enabled, 1280 x 720. High averaged **59.7-60.0 fps** across runs, median **16.6-16.7 ms**, p95 **20.3-21.7 ms**, scale **88%** throughout. The test timed 240 live flight frame callbacks after 60 warm-up frames with no screenshots during measurement. These are engine frame intervals, not GPU timer queries. Cold first contentful paint was **496-532 ms** and first WebGL frame submission **~1.0-1.1 s**. Hardware load and driver startup affect both. Final `index.html` size: **51,114 bytes** (single file, zero external requests).
+The **51,114-byte** submission was tested offline in headless Chrome 159.0.8154.112 on Linux with ANGLE / Mesa Intel Iris Xe (RPL-P), float targets and a 1280 × 720 viewport. The recorded High runs were **59.52, 59.72 and 59.97 fps** at **88%** scale. The 59.97 fps run recorded a **16.7 ms** median, **20.3 ms** p95, **496 ms** cold first contentful paint and **1,110 ms** to the first WebGL frame submission.
+
+The test times 240 live flight frame callbacks after 60 warm-up frames, with no screenshots during measurement. This measures engine frame intervals. The [session 2 log](transcript-astra-2.json) (steps 57–61) covers the earlier **49,557-byte** build with 59.72 fps, 21.7 ms p95 and 532 ms first contentful paint. The final build was tested separately.
 
 ## Capture API
 
@@ -87,14 +97,14 @@ for (let i = 0; i < 120; ++i) {
 - `state()` returns `mode`, `quality`, `collected`, `r`, `speed`, `properTime`, `coordTime`, `timeDilation`, `ship`, `motesLeft`, `fps`, `renderScale`, `lensing`, `doppler`, plus `motes`, `velocity`, `simTime`, photo sample count `frame`, `paused`, `muted`, `peak` and `deepest`.
 - `startGame()`, `startCinematic()`, `startPhoto()`, `showMenu()`, `setPaused(bool)`, `setQuality(name)` control the session. `startGame()` resets the flight.
 - `setCamera([x,y,z], target, verticalFovDegrees)` overrides the active camera; `setCamera(null)` clears it. `setParams({lensing, doppler, diskBrightness, timeScale, accumulate})` accepts partial updates.
-- `setSimTime(seconds)` takes clock ownership. In flight it rebuilds the initial state and integrates forward with current inputs, not an input-history replay. `step(seconds)` advances by exactly the requested positive game-time interval, independent of live scaling. Photo remains frozen. Both return frame promises. Set `timeScale: 1` to resume real time. Use `nextFrame()` or `waitFrames(n)` after other changes; for stills wait for `state().frame` to reach the preset sample count.
+- `setSimTime(seconds)` takes clock ownership. In flight it rebuilds the initial state and integrates forward with current inputs, without replaying input history. `step(seconds)` advances by the requested positive game-time interval up to a win or loss, independent of live scaling. Photo remains frozen. Both return frame promises. Use `setParams({timeScale: 1})` to resume real time. Use `nextFrame()` or `waitFrames(n)` after other changes. For stills wait for `state().frame` to reach the preset sample count.
 - `setShip(position, velocity)` accepts three-component arrays. `setMotes([[x,y,z], ...])` replaces remaining tracks with fixed test points without changing the goal of 12. `collectAll()` forces a win; `forceFall()` starts an inward plunge at `1.05 rs` (use `await eh.step(.2)` in manual time).
 
 For repeatable stills use the same browser, GPU, viewport, quality, time and seed. Allow the opening CSS fade to finish. Cross-driver floating-point results and wall-clock UI transitions are not guaranteed pixel-identical.
 
 ## Verification
 
-The **game** needs no packages. Verification uses Python 3, installed Playwright and system Chrome. Run from this directory:
+The **game** needs no packages. Verification uses Python 3, installed Playwright and system Chrome. Run these commands from a working copy with a `shots/` directory. Both scripts overwrite reference captures.
 
 ```sh
 python3 test_game.py
@@ -113,16 +123,16 @@ This is a non-rotating black hole, not a Kerr or radiative-transfer solver. The 
 ## Prompt, transcript and deployment
 
 - Prompt: [PROMPT.md](PROMPT.md) · continuation brief: [BRIEF.md](BRIEF.md)
-- Complete readable submission transcript: [SUBMISSION_TRANSCRIPT.md](SUBMISSION_TRANSCRIPT.md) — PROMPT.md + BRIEF.md + full untruncated two-session transcript (145944 bytes, sha256 079ef60d…94fb39)
-- Readable transcript (very long tool arguments abbreviated, pointers to raw JSON): [TRANSCRIPT.md](TRANSCRIPT.md)
+- [Full two-session ATIF record](transcript-full.json) includes all 93 tool calls and their recorded results. The [first session](transcript.json) has 13 retained steps out of 42, including the stop note. The [second session](transcript-astra-2.json) has 33 out of 66. Private system prompts were omitted and local paths normalized.
+- [Submitted Markdown](SUBMISSION_TRANSCRIPT.md) (145,944 bytes, SHA-256 `079ef60d2c3e7048b8dfc9ca377e0d473fc60bd900b6e9026c1bf6a8d894fb39`) includes both prompts, agent messages and all tool arguments. To clarify its header, only the [JSON transcripts](transcript-full.json) contain the recorded tool results.
+- [Short readable version](TRANSCRIPT.md) abbreviates both prompts and eight long tool arguments.
 - X post: https://x.com/birmorvanpir/status/2136852069889790263 (trailer + two replies from @birmorvanpir)
 - Astra Games listing (id 2642, listed 26 Dec 2026): https://astra-games.ycombinator.com/g/event-horizon-12-lights-of-astra-21e
-- Raw ATIF transcripts: [transcript.json](transcript.json) (session 1, renderer proof), [transcript-astra-2.json](transcript-astra-2.json) (session 2, complete build), [transcript-full.json](transcript-full.json) (both sessions). Agent system prompts are omitted (private configuration) and local machine paths are normalized; all user prompts, agent messages and tool calls are preserved.
 - Live: https://mevlanayalcin.github.io/astra-horizon/ (GitHub Pages, `main` branch)
 - Source: https://github.com/mevlanayalcin/astra-horizon
-- Trailer: [event-horizon-trailer.mp4](event-horizon-trailer.mp4) — 27.9 s, 1280x720, 30 fps, silent, captions burned in; opens on the black hole, shows lensing and Doppler A/B, the unbroken 12-light flight (42 s of simulated flight: 2.5 s + 5 s + 10.8 s at 3.2x, labelled 3.2x SPEED), and the two clocks: 19.22 s for you, 41.99 s for the universe.
+- [Trailer](event-horizon-trailer.mp4) runs 27.9 s at 1280 × 720 and 30 fps, silent with burned-in captions. Lensing and Doppler comparisons interrupt the video of one continuous flight. The flight segments show 2.5 s and 5 s at normal speed, then 10.8 s at 3.2×. The simulation stops partway through the last accelerated frame when the skiff collects light 12. The clocks read **19.22 s** on board and **41.99 s** outside.
 - Social preview: [og.png](og.png) · health: [health.json](health.json)
 - License: [MIT](LICENSE)
-- Provenance: game code, shader, UI, audio, tests, README and build transcripts were produced by GPT-6.3 Astra High Thinking (two sessions). After that session the executor added the HTML meta/OG tags and inline favicon, changed the top-left wordmark to EVENT HORIZON (no shader or gameplay changes), and then produced the trailer recut, poster, transcript sanitization and deployment from the verified build.
+- GPT-6.3 Astra High Thinking produced the game code, shader, UI, audio, tests and original README in two sessions. The executor then added HTML metadata and the inline favicon, changed the top-left wordmark to EVENT HORIZON and its accessible label to “Event Horizon home”, recut the trailer, made the poster, sanitized the session records and deployed the build. The shader and gameplay stayed unchanged.
 
 Built with GPT-6.3 Astra High Thinking. All rendering, illustrations and audio are procedural or inline; type comes from local serif and monospace families. Development references are not runtime inputs.
