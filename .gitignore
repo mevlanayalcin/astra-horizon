@@ -4,3 +4,9 @@ frames/
 ops/
 tmp/
 *.log
+
+# Private competition notes
+/AGENTS.md
+/CONCEPT_KILL.md
+/ELIGIBILITY.md
+/RUBRIC.md

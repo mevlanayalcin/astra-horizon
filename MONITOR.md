@@ -16,8 +16,8 @@ The [announcement thread](https://x.com/snowmaker/status/2136520967828746624) gi
 
 The operator's daily check is scheduled for 08:15 UTC. The script and logs are private and excluded from this repository. In the operations checkout, `bash ops/monitor.sh` appends a UTC entry to `ops/monitor.log`. Review the latest timestamp and exit status each day. A missing run or a nonzero exit needs investigation.
 
-- Check for HTTP 200 on the game, trailer, poster, health marker, source and game page. The revised script also verifies SHA-256 hashes for the game, trailer and poster and checks the health JSON. The static marker cannot verify WebGL playback.
-- Confirm the exact game slug in the public search results. The script checks the ID and links when supplied and logs likes when available. If search misses the game, open the direct page and check the listing manually. A search miss alone cannot establish removal.
+- Check for HTTP 200 on the game, trailer, poster, health marker, source and game page. The script verifies SHA-256 hashes for the game, trailer, poster and release record and checks the health JSON. The static marker cannot verify WebGL playback.
+- Query the game and prompt by ID 2642. Verify the page address, title, play URL, code and X links, and compare the public prompt against the released Markdown. Investigate any difference or missing response.
 - Manually check all three X posts, views, likes, organizer replies and results announcements. Confirm the listing still links the game, source, prompt and main post. Record the UTC time and evidence for changes. Keep checking after the deadline until the organizers announce results.
 
 ## Status log

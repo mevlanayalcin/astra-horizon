@@ -197,6 +197,16 @@ def run(browser):
     load("?autostart=1&ui=0&t=8&quality=medium")
     assert state()["mode"] == "cinematic" and state()["simTime"] == 8
     assert not page.locator("#credit").is_visible()
+    # URL time limits apply before boot. An interactive host controls its own time.
+    for query, expected in [("mode=game&t=123456789",120), ("mode=game&t=1e39",120), ("mode=game&t=-1",0),
+                            ("mode=game&t=Infinity",0), ("mode=game&t=0.75",.75),
+                            ("mode=cinematic&t=300.25",300.25)]:
+        load("?" + query)
+        assert abs(state()["simTime"]-expected) < 1e-6
+    page.set_viewport_size({"width": 390, "height": 844})
+    load()
+    assert page.locator("#watch a").is_visible()
+    assert page.locator("#watch a").get_attribute("href").endswith("event-horizon-trailer.mp4")
     page.add_init_script("""const original = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext=function(type,...args) {
             return type==='webgl2'?null:original.call(this,type,...args);
@@ -204,6 +214,7 @@ def run(browser):
     page.goto(URL)
     page.get_by_text("WebGL 2 is required.", exact=False).wait_for(timeout=3000)
     assert not js("__EH.ready")
+    assert page.locator("#loader a").is_visible()
     page.close()
     assert not issues, issues
     print("PASS: menu, controls, lab, presets, flight, win/lose, capture, resize, context restoration")

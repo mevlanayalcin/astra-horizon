@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EVENT HORIZON — 12 Lights of Astra</title>
-<meta name="description" content="A real-time general-relativistic black hole you can fly through, in one small HTML file. Gather 12 lights before the horizon takes you.">
+<meta name="description" content="A real-time general-relativistic black hole you can fly around, in one small HTML file. Gather 12 lights before the horizon takes you.">
 <meta name="theme-color" content="#08090e">
 <link rel="canonical" href="https://mevlanayalcin.github.io/astra-horizon/">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EVENT HORIZON — 12 Lights of Astra">
-<meta name="twitter:description" content="A real-time general-relativistic black hole you can fly through, in one HTML file.">
+<meta name="twitter:description" content="A real-time general-relativistic black hole you can fly around, in one HTML file.">
 <meta name="twitter:image" content="https://mevlanayalcin.github.io/astra-horizon/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%2308090e'/%3E%3Ccircle cx='24' cy='24' r='10' fill='%23000' stroke='%23efc68d' stroke-width='3'/%3E%3Cellipse cx='24' cy='24' rx='21' ry='5' fill='none' stroke='%23ff9a3c' stroke-width='2' transform='rotate(-25 24 24)'/%3E%3C/svg%3E">
 <style>
@@ -133,6 +133,23 @@ dialog .actions{margin-top:26px}
  #metrics{flex-wrap:wrap;gap:10px;max-width:58%}#metrics b{font-size:15px}#tools span{display:none}
  #result h1{font-size:8vw}nav{gap:14px}dialog{padding:24px}
 }
+#watch{display:none}
+#watch a,#loader a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+@media(pointer:coarse),(max-width:600px){
+ #watch{display:block;margin-top:10px;font:15px/1.35 var(--serif)}
+ #watch a{font-size:11px}
+ #menu .pitch{margin-bottom:18px}
+}
+@media(max-height:460px) and (pointer:coarse){
+ #menu h1{font-size:10vh}
+ #menu .sub,#menu .pitch{display:none}
+ #menu .actions{margin-top:10px}
+ #watch a{margin-left:10px}
+}
+@media(max-width:400px){
+ #bottom button,#bottom select{font-size:10px;letter-spacing:.03em}
+ #bottom nav{gap:10px}
+}
 </style>
 </head>
 <body>
@@ -157,6 +174,7 @@ dialog .actions{margin-top:26px}
    <button class="primary" data-action="game"><svg viewBox="0 0 20 20"><path d="M18 2 12 18l-3-7-7-3zM9 11l9-9"/></svg>Start Flight</button>
    <button data-action="cinematic"><svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>Cinematic Flyby</button>
   </div>
+  <p id="watch">Flight needs a keyboard and mouse. <a href="https://mevlanayalcin.github.io/astra-horizon/event-horizon-trailer.mp4">Watch the trailer</a></p>
  </main>
  <footer id="bottom">
   <label class="caps"><svg viewBox="0 0 20 20"><path stroke-width="2.4" d="M3 16v-3m5 3V9m5 7V5m5 11V2"/></svg><span>Quality</span><select aria-label="Quality"></select></label>
@@ -203,7 +221,7 @@ dialog .actions{margin-top:26px}
  <button class="close" data-action="close" aria-label="Close">&times;</button>
  <section id="controls">
   <h2 id="pauseTitle">Flight controls</h2>
-  <p class="pitch">Steer toward a light and pass within 0.9 r<sub>s</sub>. Follow the gold marker to the nearest light. Avoid the shadow.</p>
+  <p class="pitch">Steer toward a light and pass within 0.9 r<sub>s</sub>. Follow the gold marker to the nearest light. Stay above 1.02 r<sub>s</sub>.</p>
   <div id="keys">
    <kbd>Drag / Click</kbd>Steer / lock pointer (Esc releases)
    <kbd>W S / A D</kbd>Thrust / strafe
@@ -219,9 +237,9 @@ dialog .actions{margin-top:26px}
  </section>
  <section id="help">
   <h2>How it works</h2>
-  <article><h3>01 &nbsp; Bending light</h3><p>Each pixel follows a ray back through Schwarzschild spacetime. Velocity Verlet advances it until it escapes or falls in.</p>
+  <article><h3>01 &nbsp; Bending light</h3><p>Velocity Verlet traces each ray through Schwarzschild spacetime until escape, capture or the step limit.</p>
    <div>r&Prime; = &minus;3r<sub>s</sub> h&sup2;r / (2|r|<sup>5</sup>) &nbsp; h = |r &times; r&prime;| &nbsp; c = r<sub>s</sub> = 1</div></article>
-  <article><h3>02 &nbsp; The accretion disk</h3><p>Each equatorial crossing samples hot, shearing gas. The approaching edge beams toward you; gravity redshifts both sides.</p>
+  <article><h3>02 &nbsp; The accretion disk</h3><p>Up to four equatorial crossings sample the disk. Motion brightens the approaching gas. Gravity redshifts both sides.</p>
    <div>&beta; = [2(r &minus; 1)]<sup>&minus;&frac12;</sup> &nbsp; g = &radic;(1 &minus; 1/r) / [&gamma;(1 &minus; &beta;&middot;n)]<br>T<sub>obs</sub> &prop; g r<sup>&minus;&frac34;</sup> &nbsp; flux &prop; g<sup>2.65</sup> r<sup>&minus;2.68</sup></div></article>
   <article><h3>03 &nbsp; Photon ring</h3><p>Rays lingering near r = 1.5 r<sub>s</sub> gather faint emission into a bright rim.</p>
    <div>b<sub>critical</sub> = 3&radic;3 r<sub>s</sub> / 2</div></article>
@@ -243,7 +261,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), add=(a,b,k=1)=>a.map((x,i)=>x+k*
  cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a], len=a=>Math.hypot(...a), unit=a=>mul(a,1/(len(a)||1));
 const presets={low:[.5,120,3,1],medium:[.68,150,4,8],high:[.88,210,5,24],ultra:[1,300,6,48]};
 let quality=Object.hasOwn(presets,url.get('quality'))?url.get('quality'):'high';
-let scale=presets[quality][0], W,H, clock=Number(url.get('t'))||0, paused=false, fps=0;
+let scale=presets[quality][0], W,H, clock=0, paused=false, fps=0;
 const seed=Number(url.get('seed')??712), hidden=url.get('ui')==='0';
 let mode=url.get('still')==='1'?'photo':url.get('mode')||(url.get('autostart')==='1'?'cinematic':'menu');
 let params={lensing:true,doppler:true,diskBrightness:1,timeScale:1,accumulate:true};
@@ -1015,6 +1033,7 @@ function loop(ms){
  resize();
  const cam=camera();render(cam);hudFrame(cam);mixAudio();
  if(!window.__EH.ready){
+  if(document.body.classList.contains('failed'))$('loader').textContent='TRACING LIGHT';
   document.body.classList.remove('failed');document.body.classList.add('ready');window.__EH.ready=true;
   performance.mark('first-frame');
  }
@@ -1023,7 +1042,7 @@ function loop(ms){
 }
 let raf;
 function failure(message){
- document.body.classList.remove('ready');document.body.classList.add('failed');$('loader').textContent=message;window.__EH.ready=false;
+ document.body.classList.remove('ready');document.body.classList.add('failed');$('loader').replaceChildren(message+' ',$('watch').firstElementChild.cloneNode(true));window.__EH.ready=false;
 }
 canvas.addEventListener('webglcontextlost',e=>{
  e.preventDefault();lost=true;cancelAnimationFrame(raf);release();mixAudio();failure('Graphics paused. Waiting for WebGL to recover.');
@@ -1045,7 +1064,14 @@ function boot(){
 document.body.classList.toggle('clean',hidden);
 $('lights').innerHTML='<i></i>'.repeat(12);
 resetFlight();changeMode(['game','cinematic','photo'].includes(mode)?mode:'menu');
-if(url.has('t'))setSimTime(Number(url.get('t'))||0);
+if(url.has('t')){
+ // A URL seek integrates the entire flight synchronously before the first frame.
+ const t=Number(url.get('t'));
+ const seconds=Number.isFinite(t)?Math.max(0,t):0;
+ // Shader uniforms outside the single-precision range cannot represent a time.
+ const seek=mode==='game'?Math.min(seconds,120):seconds;
+ setSimTime(Number.isFinite(Math.fround(seek))?seek:0);
+}
 requestAnimationFrame(()=>requestAnimationFrame(boot));
 </script>
 </body>
